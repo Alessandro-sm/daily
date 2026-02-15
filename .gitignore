@@ -1,0 +1,9 @@
+src\agenda.txt
+
+__pycache__/
+
+*.pyc
+
+.vscode/
+
+*.log
