@@ -25,10 +25,26 @@ while True:
             
             if eleccion == 1:
 
-                nombre = str(input("Ingrese el nuevo contacto: "))
+                nombre = str(input("Ingrese el nuevo contacto: ")).capitalize()
                 numero = str(input("Ingrese el numero del nuevo contacto: "))
-                email = str(input("Ingrese el correo del nuevo contacto: "))
 
+                while True:
+
+                    caracteres_invalidos = ["&","=","_","'","-","+",",","<",">","!","#",
+                                            "$","%","^","*","(",")","[","]","/","?",'"']
+
+                    email = str(input("Ingrese el correo del nuevo contacto: ")).lower()
+                    
+                    if any(c in email for c in caracteres_invalidos):
+                        print("El email contiene caracteres inválidos") 
+                        continue
+
+                    if "@" not in email:
+                        print("Email invalido")
+                        continue
+                    
+                    break
+                    
                 contactos[nombre] = {"numero": numero, "email": email}
 
                 agenda.write(nombre + ", ")
