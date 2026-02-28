@@ -25,7 +25,7 @@ while True:
             
             if eleccion == 1:   
                 while True:
-                    nombre = str(input("Ingrese el nuevo contacto: ")).capitalize()
+                    nombre = str(input("Ingrese el nuevo contacto: ")).title()
 
                     if nombre in contactos:
                         print("El contacto ya existe")
@@ -68,7 +68,7 @@ while True:
 
             elif eleccion == 2:
                 
-                busqueda = input("Indique el nombre que desea buscar:").capitalize()
+                busqueda = input("Indique el nombre que desea buscar:").title()
 
                 if busqueda in contactos:
                     print(f"Nombre: {busqueda}")
