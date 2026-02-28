@@ -23,19 +23,30 @@ while True:
 
         if eleccion >= 1 and eleccion <= 3:
             
-            if eleccion == 1:
+            if eleccion == 1:   
+                while True:
+                    nombre = str(input("Ingrese el nuevo contacto: ")).capitalize()
 
-                nombre = str(input("Ingrese el nuevo contacto: ")).capitalize()
+                    if nombre in contactos:
+                        print("El contacto ya existe")
+                    else:
+                        if len(nombre) <= 2:
+                            print("Nombre muy corto")
+                            continue
+
+                        elif nombre.replace(" ", "").isalpha():
+                            break
+                        print("El nombre solo puede contener letras")
+
                 numero = str(input("Ingrese el numero del nuevo contacto: "))
 
                 while True:
-
-                    caracteres_invalidos = ["&","=","_","'","-","+",",","<",">","!","#",
-                                            "$","%","^","*","(",")","[","]","/","?",'"']
+                    caracteres_invalidos_email = ["&","=","_","'","-","+",",","<",">","!","#",
+                                                "$","%","^","*","(",")","[","]","/","?",'"']
 
                     email = str(input("Ingrese el correo del nuevo contacto: ")).lower()
                     
-                    if any(c in email for c in caracteres_invalidos):
+                    if any(c in email for c in caracteres_invalidos_email):
                         print("El email contiene caracteres inválidos") 
                         continue
 
@@ -51,9 +62,13 @@ while True:
                 agenda.write(numero + ", ")
                 agenda.write(email + "\n")
 
+                question = input("Te gustaria volver al menu? (yes/no): ").lower()
+                if question != "yes" and question != "y":
+                    break 
+
             elif eleccion == 2:
                 
-                busqueda = input("Indique el nombre que desea buscar:")
+                busqueda = input("Indique el nombre que desea buscar:").capitalize()
 
                 if busqueda in contactos:
                     print(f"Nombre: {busqueda}")
@@ -64,7 +79,7 @@ while True:
 
                 question = input("Te gustaria volver al menu? (yes/no): ").lower()
                 if question != "yes" and question != "y":
-                    break        
+                    break      
 
             else:
                 break
