@@ -53,7 +53,6 @@ while True:
                     if "@" not in email:
                         print("Email invalido")
                         continue
-                    
                     break
                     
                 contactos[nombre] = {"numero": numero, "email": email}
@@ -64,6 +63,7 @@ while True:
 
                 question = input("Te gustaria volver al menu? (yes/no): ").lower()
                 if question != "yes" and question != "y":
+                    agenda.close()
                     break 
 
             elif eleccion == 2:
@@ -79,9 +79,11 @@ while True:
 
                 question = input("Te gustaria volver al menu? (yes/no): ").lower()
                 if question != "yes" and question != "y":
+                    agenda.close()
                     break      
 
             else:
+                agenda.close()  
                 break
 
 
